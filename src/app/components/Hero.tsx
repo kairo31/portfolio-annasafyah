@@ -50,7 +50,7 @@ export function Hero() {
               <p className="text-lg leading-relaxed max-w-2xl font-['JetBrains_Mono']">
                 Physics graduate in Electronics &amp; Instrumentation connecting
                 calibrated sensor hardware to IoT data systems, analytics, and
-                hardware QA/QC.
+                calibration and hardware testing.
               </p>
             </div>
 

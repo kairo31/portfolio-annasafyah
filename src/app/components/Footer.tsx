@@ -69,7 +69,7 @@ export function Footer() {
               </h4>
               <p className="font-['JetBrains_Mono'] text-xs text-gray-400 leading-relaxed">
                 Physics graduate (Electronics &amp; Instrumentation) focused on
-                IoT, data systems, and hardware QA/QC. Saved 14.7% energy and
+                IoT, data systems, and sensor calibration. Saved 14.7% energy and
                 built a pipeline processing 4.1M satellite records.
               </p>
             </div>

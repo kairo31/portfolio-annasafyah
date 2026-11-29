@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 
-type ProjectCategory = "IoT & Hardware" | "Data & ML" | "QA/QC";
+type ProjectCategory = "IoT & Hardware" | "Data & ML" | "Teknik Kalibrasi";
 
 interface Project {
   id: string;
@@ -44,7 +44,7 @@ const projects: Project[] = [
     image: "/hepa-purifier-concept.png",
     imageAlt: "Concept diagram of an adaptive air purifier responding to wildfire smoke",
     metric: "Simulator",
-    categories: ["IoT & Hardware", "Data & ML", "QA/QC"],
+    categories: ["IoT & Hardware", "Data & ML"],
     tags: ["Digital Twin", "Python", "PM2.5", "Monte Carlo", "C++", "ESP32-S3", "PlatformIO", "pytest"],
     source:
       "https://github.com/kairo31/Adaptive-HEPA-Air-Purifier-for-Wildfire-Smoke-Mitigation--Digital-Twin-Simulation---ESP32-S3-Firmwar",
@@ -71,8 +71,8 @@ const projects: Project[] = [
       "Automated wildfire monitoring and forecasting dashboard built from NASA FIRMS, CHIRPS rainfall, and NOAA climate data.",
     detail:
       "Built an idempotent Python ETL pipeline processing 4.1 million NASA FIRMS detections into about 43,000 daily records. Forecasts were validated using leave-one-year-out cross-validation and a 549-forecast rolling-origin backtest.",
-    image: "/pantau-karhutla.webp",
-    imageAlt: "Pantau Karhutla interactive wildfire monitoring dashboard preview",
+    image: "/pantau-karhutla-showcase.jpg",
+    imageAlt: "Pantau Karhutla satellite and machine-learning dashboard project showcase",
     metric: "4.1M satellite detections",
     period: "Oct 2026",
     categories: ["Data & ML"],
@@ -90,7 +90,7 @@ const projects: Project[] = [
     imageAlt: "Technician calibrating a field environmental sensor",
     metric: "100% serial reliability",
     period: "Jan – Jun 2025",
-    categories: ["IoT & Hardware", "QA/QC"],
+    categories: ["IoT & Hardware", "Teknik Kalibrasi"],
     tags: ["Calibration", "HIL", "RealTerm", "Modbus", "ESP32"],
   },
   {
@@ -116,7 +116,7 @@ export function ProjectGallery() {
     "All",
     "IoT & Hardware",
     "Data & ML",
-    "QA/QC",
+    "Teknik Kalibrasi",
   ];
   const filteredProjects =
     category === "All"

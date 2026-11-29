@@ -2,8 +2,8 @@ import { Cpu, BrainCircuit, FlaskConical, GraduationCap, TrendingUp, BrainCog } 
 
 const skillGroups = [
   {
-    title: "QA/QC & Testing",
-    skills: ["Sensor Calibration & Testing", "Quality Inspection", "Hardware-in-the-Loop", "Root Cause Analysis", "Data Quality Checks", "pytest", "RealTerm", "Modbus Poll"],
+    title: "Teknik Kalibrasi",
+    skills: ["Kalibrasi & Verifikasi Sensor", "Inspeksi Kualitas", "Hardware-in-the-Loop Testing", "Root Cause Analysis", "Data Quality Checks", "pytest", "RealTerm", "Modbus Poll"],
   },
   {
     title: "IoT & Hardware",
@@ -71,14 +71,42 @@ const highlights = [
 
 const experience = [
   {
-    role: "Engineer Intern",
-    company: "Mertani & Karya Merapi Teknologi (KMTek)",
-    location: "Sleman, Yogyakarta",
+    role: "Engineer Intern, Hardware Division",
+    company: "Mertani",
+    location: "Yogyakarta",
+    period: "Jan 2025",
+    bullets: [
+      "Calibrated and verified 50+ Automatic Rainfall Recorders and 10+ soil moisture sensors using manual checks and comparative modeling, meeting company accuracy standards.",
+      "Configured and re-addressed 20+ field sensors (soil, soil pH, UV, PAR) over TTL/Modbus using RealTerm and Modbus Poll.",
+    ],
+    hardware: [
+      { name: "Automatic Rainfall Recorder (ARR)", description: "Measures and records rainfall over time, including accumulated rainfall and rainfall intensity." },
+      { name: "Soil moisture sensor", description: "Measures the water content in soil to monitor soil moisture conditions." },
+      { name: "Soil pH sensor", description: "Measures soil acidity or alkalinity, commonly expressed as pH." },
+      { name: "UV sensor", description: "Measures ultraviolet radiation intensity in the sensor's environment." },
+      { name: "PAR sensor", description: "Measures photosynthetically active radiation (PAR), the 400–700 nm light range used by plants." },
+      { name: "TTL / Modbus", description: "Communication interfaces and protocol used to configure sensor addresses and exchange device data." },
+      { name: "RealTerm / Modbus Poll", description: "Serial terminal and Modbus tools used to inspect communication and configure field devices." },
+    ],
+  },
+  {
+    role: "Engineer Intern, Hardware Division",
+    company: "Karya Merapi Teknologi (KMTek)",
+    location: "Yogyakarta",
     period: "Jan 2025 – Jun 2025",
     bullets: [
-      "Calibrated & validated 50+ ARR sensors, 10+ soil moisture sensors to company standards.",
-      "Achieved 100% serial data transmission reliability via RealTerm HIL testing across all prototypes.",
-      "Produced educational YouTube build demos (Power Tracker, Smart Stick, Fruit Detector, ESP32-CAM) and moderated a face recognition webinar.",
+      "Diagnosed root causes of PZEM-004T measurement errors (code and wiring faults), applied fixes and re-tested; insulated high-voltage connections for safe operation.",
+      "Built 5 smart-automation prototypes (ESP32-CAM security demo with Telegram, GPS, ultrasonic and RGB sensor devices), from soldering to Mappi32 firmware deployment; all reached 100% data-transmission reliability in pre-deployment RealTerm tests.",
+      "Prepared and presented monthly reports.",
+    ],
+    hardware: [
+      { name: "PZEM-004T", description: "An AC power-monitoring module that measures electrical parameters such as voltage, current, active power, and energy." },
+      { name: "ESP32-CAM", description: "An ESP32-based camera board used to capture images and build connected camera prototypes." },
+      { name: "GPS module", description: "Receives satellite signals to estimate a device's geographic position and provide location data." },
+      { name: "Ultrasonic sensor", description: "Estimates distance by sending an ultrasonic pulse and measuring the returning echo." },
+      { name: "RGB sensor", description: "Detects reflected red, green, and blue light to identify or compare object colors." },
+      { name: "Mappi32", description: "A microcontroller development board used to deploy firmware for the smart-automation prototypes." },
+      { name: "RealTerm HIL test", description: "Hardware-in-the-Loop serial testing used to verify prototype data transmission before deployment." },
     ],
   },
   {
@@ -227,6 +255,25 @@ export function AboutSection() {
                     </li>
                   ))}
                 </ul>
+                {job.hardware && (
+                  <div className="mt-5 border-t border-gray-300 pt-4">
+                    <p className="mb-3 font-['JetBrains_Mono'] text-xs font-bold text-gray-700">
+                      Sensors, devices &amp; tools — select an item for details
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {job.hardware.map((item) => (
+                        <details key={item.name} className="group relative">
+                          <summary className="cursor-pointer list-none border-[1px] border-black bg-white px-3 py-2 font-['JetBrains_Mono'] text-xs font-bold hover:bg-[#FFD700] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black [&::-webkit-details-marker]:hidden">
+                            {item.name}
+                          </summary>
+                          <p className="mt-2 max-w-md border-[1px] border-black bg-white p-3 font-['JetBrains_Mono'] text-xs leading-relaxed text-gray-700 shadow-[3px_3px_0_0_rgba(0,0,0,1)]">
+                            {item.description}
+                          </p>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>
