@@ -1,5 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
+import { motion } from "motion/react";
+import { MagneticLink, SpotlightCard } from "./InteractionPrimitives";
 
 type ProjectCategory = "IoT & Hardware" | "Data & ML" | "Teknik Kalibrasi";
 
@@ -21,7 +23,7 @@ interface Project {
 const projects: Project[] = [
   {
     id: "microgrid",
-    name: "Microgrid Energy Dispatch & 3D Digital Twin",
+    name: "Hybrid Microgrid Energy Management: Data Platform & Deep RL",
     description:
       "Rural microgrid simulation combining an MQTT telemetry pipeline, dispatch optimization, and an interactive 3D digital twin.",
     detail:
@@ -110,7 +112,6 @@ const projects: Project[] = [
 ];
 
 export function ProjectGallery() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [category, setCategory] = useState<ProjectCategory | "All">("All");
   const categories: Array<ProjectCategory | "All"> = [
     "All",
@@ -129,49 +130,54 @@ export function ProjectGallery() {
         {/* Section Header */}
         <div className="mb-12">
           <div className="inline-block bg-black text-white px-4 py-2 border-[2px] border-black mb-4">
-            <h2 className="font-['JetBrains_Mono'] text-sm">
+            <h2 className="font-mono text-sm">
               <span className="text-[#00FF00]">ls</span> ./projects
             </h2>
           </div>
-          <h3 className="text-4xl font-['Space_Grotesk'] font-bold mb-2">
+          <h3 className="mb-2 font-sans text-4xl font-bold">
             Projects &amp; Research
           </h3>
-          <p className="font-['JetBrains_Mono'] text-sm text-gray-600">
+          <p className="font-sans text-base leading-relaxed text-zinc-800">
             // IoT systems, data projects, and hardware validation
           </p>
         </div>
 
         <div className="mb-8 flex flex-wrap gap-3" role="group" aria-label="Filter projects">
           {categories.map((item) => (
-            <button
+            <motion.button
               key={item}
               type="button"
+              layout
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96, y: 1 }}
+              transition={{ type: "spring", stiffness: 440, damping: 28 }}
               className={[
-                "border-[2px] border-black px-4 py-2 font-['JetBrains_Mono'] text-sm font-bold transition-all",
+                "relative border-[2px] border-black px-4 py-2 font-sans text-sm font-bold",
                 category === item
-                  ? "bg-[#FFD700] shadow-[3px_3px_0_0_rgba(0,0,0,1)]"
-                  : "bg-white hover:bg-gray-100",
+                  ? "text-black shadow-[3px_3px_0_0_rgba(0,0,0,1)]"
+                  : "bg-white text-black",
               ].join(" ")}
             >
-              {item}
-            </button>
+              {category === item && (
+                <motion.span
+                  layoutId="active-project-filter"
+                  className="absolute inset-0 bg-[#FFD700]"
+                  transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                />
+              )}
+              <span className="relative z-10">{item}</span>
+            </motion.button>
           ))}
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <div
+          {filteredProjects.map((project, index) => (
+            <SpotlightCard
               key={project.id}
-              className={[
-                "bg-white border-[2px] border-black transition-all duration-150 flex flex-col",
-                hoveredId === project.id
-                  ? "shadow-none translate-x-1 translate-y-1"
-                  : "shadow-[4px_4px_0_0_rgba(0,0,0,1)]",
-              ].join(" ")}
-              onMouseEnter={() => setHoveredId(project.id)}
-              onMouseLeave={() => setHoveredId(null)}
+              delay={index * 0.045}
+              className="flex flex-col p-[2px] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-150 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             >
               {project.image ? (
                 <img
@@ -181,17 +187,17 @@ export function ProjectGallery() {
                   loading="lazy"
                 />
               ) : null}
-              <div className="p-6 flex flex-col flex-1">
+              <div className="flex flex-1 flex-col bg-white p-6">
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-                  <h4 className="font-['JetBrains_Mono'] text-lg font-bold leading-tight">
+                  <h4 className="font-sans text-lg font-bold leading-tight">
                     {project.name}
                   </h4>
-                  <span className="border border-black bg-[#FFD700] px-2 py-1 font-['JetBrains_Mono'] text-xs font-bold">
+                  <span className="border border-black bg-[#FFD700] px-2 py-1 font-mono text-xs font-bold">
                     {project.metric}
                   </span>
                 </div>
 
-                <p className="mb-4 flex-1 font-['JetBrains_Mono'] text-sm leading-relaxed text-gray-600">
+                <p className="mb-4 flex-1 font-sans text-base leading-relaxed text-zinc-800">
                   {project.description}
                 </p>
 
@@ -199,19 +205,19 @@ export function ProjectGallery() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-1 bg-[#F0F0F0] border-[1px] border-black text-xs font-['JetBrains_Mono']"
+                      className="border-[1px] border-black bg-[#F0F0F0] px-2 py-1 font-sans text-sm"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="mb-4 flex items-center justify-between gap-2 border-t border-gray-200 pt-4 font-['JetBrains_Mono'] text-xs text-gray-500">
+                <div className="mb-4 flex items-center justify-between gap-2 border-t border-gray-200 pt-4 font-sans text-sm text-zinc-700">
                   <span>{project.categories.join(" · ")}</span>
                   {project.period && <span>{project.period}</span>}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 border-t border-gray-200 pt-4 font-['JetBrains_Mono'] text-xs font-bold">
+                <div className="flex flex-wrap items-center gap-4 border-t border-gray-200 pt-4 font-sans text-sm font-bold">
                   {project.demo ? (
                     <a
                       href={project.demo}
@@ -222,7 +228,7 @@ export function ProjectGallery() {
                       <ExternalLink className="h-3.5 w-3.5" /> Live Demo
                     </a>
                   ) : (
-                    <span className="text-gray-400" aria-disabled="true">
+                    <span className="text-zinc-600" aria-disabled="true">
                       Live Demo unavailable
                     </span>
                   )}
@@ -238,25 +244,25 @@ export function ProjectGallery() {
                     <summary className="w-fit cursor-pointer text-blue-800 hover:underline">
                       Case Study
                     </summary>
-                    <p className="mt-3 border-l-2 border-[#FFD700] pl-3 font-normal leading-relaxed text-gray-700">
+                    <p className="mt-3 border-l-2 border-[#FFD700] pl-3 font-sans text-[15px] font-normal leading-relaxed text-zinc-800">
                       {project.detail}
                     </p>
                   </details>
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
 
         <div className="mt-8 text-center">
-          <a
+          <MagneticLink
             href="https://github.com/kairo31"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-black text-white px-8 py-4 border-[3px] border-black shadow-[6px_6px_0_0_#FFD700] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all font-['JetBrains_Mono'] font-bold"
+            className="inline-block border-[3px] border-black bg-black px-8 py-4 font-sans font-bold text-white shadow-[6px_6px_0_0_#FFD700]"
           >
             View All on GitHub → github.com/kairo31
-          </a>
+          </MagneticLink>
         </div>
       </div>
     </section>

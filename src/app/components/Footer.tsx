@@ -1,5 +1,6 @@
 import { Terminal, Wifi } from "lucide-react";
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 
 export function Footer() {
   const [showCursor, setShowCursor] = useState(true);
@@ -33,7 +34,7 @@ export function Footer() {
     <footer className="bg-black text-white border-t-[3px] border-[#FFD700]">
       {/* CLI Status Bar */}
       <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between font-['JetBrains_Mono'] text-xs">
+        <div className="flex items-center justify-between font-mono text-xs">
           {/* Left: System Status */}
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
@@ -64,10 +65,10 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Column 1: About */}
             <div>
-              <h4 className="font-['JetBrains_Mono'] font-bold mb-3 text-[#FFD700]">
+              <h4 className="font-mono font-bold mb-3 text-[#FFD700]">
                 ~/about
               </h4>
-              <p className="font-['JetBrains_Mono'] text-xs text-gray-400 leading-relaxed">
+              <p className="font-sans text-base leading-relaxed text-gray-200">
                 Physics graduate (Electronics &amp; Instrumentation) focused on
                 IoT, data systems, and sensor calibration. Saved 14.7% energy and
                 built a pipeline processing 4.1M satellite records.
@@ -76,54 +77,56 @@ export function Footer() {
 
             {/* Column 2: Quick Links */}
             <div>
-              <h4 className="font-['JetBrains_Mono'] font-bold mb-3 text-[#FFD700]">
+              <h4 className="font-mono font-bold mb-3 text-[#FFD700]">
                 ~/quick-links
               </h4>
-              <ul className="font-['JetBrains_Mono'] text-xs space-y-2">
+              <ul className="space-y-2 font-sans text-[15px] text-gray-200">
                 <li>
-                  <a href="#projects" className="text-gray-400 hover:text-white transition-colors">
+                  <motion.a href="#projects" whileHover={{ x: 2, color: "#ffffff" }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 440, damping: 28 }}>
                     → Projects & Research
-                  </a>
+                  </motion.a>
                 </li>
                 <li>
-                  <a href="#about" className="text-gray-400 hover:text-white transition-colors">
+                  <motion.a href="#about" whileHover={{ x: 2, color: "#ffffff" }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 440, damping: 28 }}>
                     → About & Experience
-                  </a>
+                  </motion.a>
                 </li>
                 <li>
-                  <a href="#contact" className="text-gray-400 hover:text-white transition-colors">
+                  <motion.a href="#contact" whileHover={{ x: 2, color: "#ffffff" }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 440, damping: 28 }}>
                     → Contact
-                  </a>
+                  </motion.a>
                 </li>
                 <li>
-                  <a
+                  <motion.a
                     href="https://github.com/kairo31"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    whileHover={{ x: 2, color: "#ffffff" }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 440, damping: 28 }}
                   >
                     → github.com/kairo31
-                  </a>
+                  </motion.a>
                 </li>
               </ul>
             </div>
 
             {/* Column 3: Contact */}
             <div>
-              <h4 className="font-['JetBrains_Mono'] font-bold mb-3 text-[#FFD700]">
+              <h4 className="font-mono font-bold mb-3 text-[#FFD700]">
                 ~/contact
               </h4>
-              <div className="font-['JetBrains_Mono'] text-xs space-y-2">
-                <p className="text-gray-400">
+              <div className="space-y-2 font-sans text-[15px] text-gray-200">
+                <p>
                   <span className="text-white">Email:</span> annasafyahh@gmail.com
                 </p>
-                <p className="text-gray-400">
+                <p>
                   <span className="text-white">GitHub:</span> @kairo31
                 </p>
-                <p className="text-gray-400">
+                <p>
                   <span className="text-white">LinkedIn:</span> in/annasafyahh
                 </p>
-                <p className="text-gray-400">
+                <p>
                   <span className="text-white">Location:</span> Banyumas,
                   Central Java, Indonesia
                 </p>
@@ -136,12 +139,12 @@ export function Footer() {
       {/* Bottom Bar with Terminal Prompt */}
       <div className="border-t border-gray-800 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-6 py-3">
-          <div className="font-['JetBrains_Mono'] text-xs flex items-center justify-between">
+          <div className="font-mono text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-[#00FF00]">annasafyah@kairo31</span>
-              <span className="text-gray-600">:</span>
+              <span className="text-gray-400">:</span>
               <span className="text-blue-600">~</span>
-              <span className="text-gray-600">$</span>
+              <span className="text-gray-400">$</span>
               <span className="text-gray-400">
                 echo "© 2026 Annasafyah Hayati · All rights reserved"
               </span>
@@ -149,7 +152,7 @@ export function Footer() {
                 <span className="inline-block w-2 h-3 bg-white ml-1" />
               )}
             </div>
-            <div className="text-gray-600">Built with React + Tailwind CSS</div>
+            <div className="text-gray-400">Built with React + Tailwind CSS</div>
           </div>
         </div>
       </div>

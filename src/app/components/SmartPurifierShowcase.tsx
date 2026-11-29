@@ -55,7 +55,7 @@ function FanIcon({ size }: { size: string }) {
 export function PurifierPreview({ variant }: { variant: "desktop" | "mobile" }) {
   if (variant === "mobile") {
     return (
-      <div className="flex h-full flex-col gap-2 bg-[#0a0f1a] px-3 pb-3 pt-9 text-slate-100 [font-family:'Space_Grotesk']">
+      <div className="flex h-full flex-col gap-2 bg-[#0a0f1a] px-3 pb-3 pt-9 text-slate-100 font-sans">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold"><Wind className="size-3.5 text-sky-400" />Smart Purifier</div>
           <span className="rounded border border-red-500/30 bg-red-500/10 px-1 text-[7px] text-red-400">PM2.5 TINGGI</span>
@@ -82,7 +82,7 @@ export function PurifierPreview({ variant }: { variant: "desktop" | "mobile" }) 
   }
 
   return (
-    <div className="flex h-full bg-[#111217] text-slate-100 [font-family:'Space_Grotesk']">
+    <div className="flex h-full bg-[#111217] text-slate-100 font-sans">
       <aside className="flex w-11 flex-col items-center gap-3 border-r border-white/5 bg-[#0b0c10] py-3">
         <div className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-orange-400 to-yellow-400 text-black"><Activity className="size-3.5" /></div>
         {[LayoutGrid, Database, Server, Settings].map((Icon, index) => <Icon key={index} className={`size-3.5 ${index === 0 ? "text-sky-400" : "text-slate-600"}`} />)}
@@ -91,9 +91,9 @@ export function PurifierPreview({ variant }: { variant: "desktop" | "mobile" }) 
         <div className="flex items-center justify-between">
           <div>
             <div className="text-[11px] font-semibold">Purifier HEPA Adaptif · Digital Twin</div>
-            <div className="font-mono text-[7px] text-slate-500">Python Simulator ↔ C++ Controller · ESP32-S3</div>
+            <div className="font-sans text-[8px] text-slate-300">Python Simulator ↔ C++ Controller · ESP32-S3</div>
           </div>
-          <div className="flex gap-1 font-mono text-[7px]"><span className="rounded border border-white/10 px-1.5 py-0.5 text-slate-400">Simulator</span><span className="rounded border border-white/10 px-1.5 py-0.5 text-slate-400">ESP32-S3</span></div>
+          <div className="flex gap-1 font-sans text-[8px]"><span className="rounded border border-white/10 px-1.5 py-0.5 text-slate-300">Simulator</span><span className="rounded border border-white/10 px-1.5 py-0.5 text-slate-300">ESP32-S3</span></div>
         </div>
         <div className="grid grid-cols-4 gap-1.5">
           {stats.map((stat) => (
@@ -110,7 +110,7 @@ export function PurifierPreview({ variant }: { variant: "desktop" | "mobile" }) 
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex flex-1 items-center gap-2 rounded border border-white/5 bg-[#181b1f] p-2"><FanIcon size="size-7" /><div><div className="text-[7px] text-slate-500">HEPA Actuator</div><div className="text-[10px] font-semibold text-sky-300">AUTO · TURBO</div><div className="font-mono text-[6px] text-slate-500">4-level control</div></div></div>
-            <div className="flex-1 space-y-1 rounded border border-white/5 bg-[#181b1f] p-2 font-mono text-[6px] text-slate-400"><div className="text-[8px] font-semibold text-slate-100 [font-family:'Space_Grotesk']">Model & Firmware</div><div><span className="text-emerald-400">sim</span> PM2.5 → 4-level control</div><div><span className="text-emerald-400">sim</span> Monte Carlo scenarios</div><div><span className="text-emerald-400">host test</span> C++ ↔ Python</div></div>
+            <div className="flex-1 space-y-1 rounded border border-white/5 bg-[#181b1f] p-2 font-mono text-[6px] text-slate-400"><div className="text-[8px] font-semibold text-slate-100 font-sans">Model & Firmware</div><div><span className="text-emerald-400">sim</span> PM2.5 → 4-level control</div><div><span className="text-emerald-400">sim</span> Monte Carlo scenarios</div><div><span className="text-emerald-400">host test</span> C++ ↔ Python</div></div>
           </div>
         </div>
       </div>
@@ -122,17 +122,17 @@ const tech = ["Digital Twin", "Python", "NumPy", "Matplotlib", "Monte Carlo Simu
 
 export default function SmartPurifierShowcase() {
   return (
-    <section className="relative mb-6 overflow-hidden border-[2px] border-black bg-[#060a12] text-slate-100 shadow-[4px_4px_0_0_rgba(0,0,0,1)] [font-family:'Space_Grotesk',sans-serif]">
+    <section className="relative mb-6 overflow-hidden border-[2px] border-black bg-[#060a12] text-slate-100 shadow-[4px_4px_0_0_rgba(0,0,0,1)] font-sans">
       <div className="pointer-events-none absolute inset-0 opacity-[.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px]" />
       <div className="pointer-events-none absolute right-0 top-1/3 h-[600px] w-[800px] rounded-full bg-[radial-gradient(ellipse,rgba(14,165,233,.18),transparent_70%)] blur-2xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="mx-auto max-w-xl lg:mx-0">
-          <div className="mb-5 inline-flex items-center gap-2 border border-yellow-400/60 bg-yellow-400/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-yellow-400">
-            <span className="size-2 animate-pulse rounded-full bg-yellow-400" /> On Going
+          <div className="mb-5 inline-flex items-center gap-2 border border-yellow-400/60 bg-yellow-400/10 px-3 py-1 font-sans text-sm font-bold uppercase tracking-wider text-yellow-400">
+            <span className="size-2 animate-pulse rounded-full bg-yellow-400" /> Simulator
           </div>
           <h3 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">Asap terdeteksi,<br /><span className="text-yellow-400">udara langsung disaring.</span></h3>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-slate-400">Sistem IoT end-to-end yang memantau asap karhutla dan mengatur kecepatan kipas HEPA via PWM secara otomatis — closed-loop control untuk kualitas udara lokal.</p>
-          <div className="mt-6 flex flex-wrap gap-2.5">{tech.map((item) => <span key={item} className="bg-white px-2.5 py-1 font-mono text-xs font-medium text-black shadow-[3px_3px_0_#facc15]">{item}</span>)}</div>
+          <p className="mt-5 max-w-md font-sans text-base leading-relaxed text-slate-200">Sistem IoT end-to-end yang memantau asap karhutla dan mengatur kecepatan kipas HEPA via PWM secara otomatis — closed-loop control untuk kualitas udara lokal.</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">{tech.map((item) => <span key={item} className="bg-white px-2.5 py-1 font-sans text-sm font-medium text-black shadow-[3px_3px_0_#facc15]">{item}</span>)}</div>
         </motion.div>
         <div className="relative pb-10 pr-6 sm:pr-16">
           <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}><DeviceMockup type="laptop"><PurifierPreview variant="desktop" /></DeviceMockup></motion.div>

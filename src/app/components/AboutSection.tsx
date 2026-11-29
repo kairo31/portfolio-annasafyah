@@ -1,4 +1,123 @@
-import { Cpu, BrainCircuit, FlaskConical, GraduationCap, TrendingUp, BrainCog } from "lucide-react";
+import { X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useRef, useState } from "react";
+import { SpotlightCard } from "./InteractionPrimitives";
+
+type HardwareItem = {
+  name: string;
+  description: string;
+  popup?: boolean;
+  popupTitle?: string;
+  uses?: string[];
+};
+
+function HardwareTags({ items, idPrefix }: { items: HardwareItem[]; idPrefix: string }) {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [popupItem, setPopupItem] = useState<HardwareItem | null>(null);
+  const selectedItem = selectedIndex === null ? null : items[selectedIndex];
+  const descriptionId = `${idPrefix}-sensor-description`;
+  const popupId = `${idPrefix}-sensor-popup`;
+  const popupRef = useRef<HTMLDialogElement>(null);
+
+  const selectItem = (item: HardwareItem, index: number) => {
+    if (item.popup) {
+      setSelectedIndex(null);
+      setPopupItem(item);
+      if (!popupRef.current?.open) popupRef.current?.showModal();
+      return;
+    }
+
+    setPopupItem(null);
+    setSelectedIndex(selectedIndex === index ? null : index);
+  };
+  return (
+    <>
+      <div className="flex flex-wrap gap-2">
+        {items.map((item, index) => {
+          const selected = selectedIndex === index;
+
+          return (
+            <button
+              key={item.name}
+              type="button"
+              aria-expanded={item.popup ? popupItem === item : selected}
+              aria-haspopup={item.popup ? "dialog" : undefined}
+              aria-controls={item.popup ? popupId : descriptionId}
+              onClick={() => selectItem(item, index)}
+              className={`cursor-pointer border border-black px-3 py-2 font-mono text-xs transition-transform duration-150 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                (item.popup ? popupItem === item : selected)
+                  ? "bg-amber-300 font-semibold"
+                  : "bg-white hover:bg-amber-100"
+              }`}
+            >
+              {item.name}
+            </button>
+          );
+        })}
+      </div>
+      <AnimatePresence initial={false}>
+        {selectedItem && (
+          <motion.div
+            id={descriptionId}
+            key={selectedIndex}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 340, damping: 30 }}
+            className="overflow-hidden"
+          >
+            <p className="mt-3 max-w-2xl border border-black bg-white p-3 font-sans text-[15px] leading-relaxed text-zinc-800 shadow-[3px_3px_0_0_rgba(0,0,0,1)]">
+              {selectedItem.description}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <dialog
+        id={popupId}
+        ref={popupRef}
+        onClose={() => setPopupItem(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) popupRef.current?.close();
+        }}
+        className="max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto border-2 border-black p-0 shadow-[8px_8px_0_0_rgba(0,0,0,1)] backdrop:bg-black/60"
+      >
+        {popupItem && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className="bg-white p-6"
+          >
+            <div className="mb-4 flex items-start justify-between gap-4">
+              <h3 className="font-sans text-xl font-bold text-zinc-900">
+                {popupItem.popupTitle ?? popupItem.name}
+              </h3>
+              <button
+                type="button"
+                onClick={() => popupRef.current?.close()}
+                aria-label="Close sensor details"
+                className="border border-black p-1 transition-transform duration-150 hover:bg-amber-100 active:translate-y-0.5"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+            <p className="font-sans text-base leading-relaxed text-zinc-800">
+              {popupItem.description}
+            </p>
+            {popupItem.uses && (
+              <div className="mt-5">
+                <h4 className="mb-2 font-sans font-bold text-zinc-900">Key Uses</h4>
+                <ul className="list-inside list-disc space-y-1 font-sans text-base leading-relaxed text-zinc-800">
+                  {popupItem.uses.map((use) => <li key={use}>{use}</li>)}
+                </ul>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </dialog>
+    </>
+  );
+}
 
 const skillGroups = [
   {
@@ -19,56 +138,6 @@ const skillGroups = [
   },
 ];
 
-const certifications = [
-  {
-    title: "ICMA-SURE 2026",
-    description: "International conference presenter — residential energy optimization with PPO.",
-  },
-  {
-    title: "RC-QED 1446",
-    description: "International conference presenter — computational study of Earth's core iron behavior.",
-  },
-  {
-    title: "Microsoft Fabric — Dicoding",
-    description: "Belajar Penerapan Data Science dengan Microsoft Fabric · Aug–Sep 2026.",
-  },
-  {
-    title: "AWS Cloud Practitioner Essentials",
-    description: "Amazon Web Services · Aug–Sep 2026.",
-  },
-  {
-    title: "Deloitte Australia Data Analytics Job Simulation",
-    description: "Forage · Jul–Aug 2026.",
-  },
-];
-
-const highlights = [
-  {
-    icon: Cpu,
-    title: "IoT Systems",
-    description:
-      "End-to-end sensor-to-cloud pipelines: ESP32 data acquisition, Firebase Realtime Database, and live dashboards.",
-  },
-  {
-    icon: BrainCircuit,
-    title: "AI / ML",
-    description:
-      "Time-series forecasting (SARIMAX) and reinforcement learning (PPO) agents for real-world energy optimization.",
-  },
-  {
-    icon: FlaskConical,
-    title: "Hardware Validation",
-    description:
-      "Calibrated 60+ environmental sensors. Hardware-in-the-Loop testing with 100% serial reliability.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Research & Comms",
-    description:
-      "Two international conference presentations. Educational YouTube demos and IoT webinar moderation.",
-  },
-];
-
 const experience = [
   {
     role: "Engineer Intern, Hardware Division",
@@ -80,13 +149,55 @@ const experience = [
       "Configured and re-addressed 20+ field sensors (soil, soil pH, UV, PAR) over TTL/Modbus using RealTerm and Modbus Poll.",
     ],
     hardware: [
-      { name: "Automatic Rainfall Recorder (ARR)", description: "Measures and records rainfall over time, including accumulated rainfall and rainfall intensity." },
-      { name: "Soil moisture sensor", description: "Measures the water content in soil to monitor soil moisture conditions." },
-      { name: "Soil pH sensor", description: "Measures soil acidity or alkalinity, commonly expressed as pH." },
-      { name: "UV sensor", description: "Measures ultraviolet radiation intensity in the sensor's environment." },
-      { name: "PAR sensor", description: "Measures photosynthetically active radiation (PAR), the 400–700 nm light range used by plants." },
-      { name: "TTL / Modbus", description: "Communication interfaces and protocol used to configure sensor addresses and exchange device data." },
-      { name: "RealTerm / Modbus Poll", description: "Serial terminal and Modbus tools used to inspect communication and configure field devices." },
+      {
+        name: "Automatic Rainfall Recorder (ARR)",
+        popupTitle: "Sensor ARR Mertani",
+        description: "Sensor ARR Mertani is an IoT-based Automatic Rainfall Recorder developed by Mertani to measure rainfall automatically and in real time.",
+        popup: true,
+        uses: ["Agriculture & plantations", "Hydrology & disaster mitigation"],
+      },
+      {
+        name: "Soil moisture sensor",
+        popupTitle: "Soil Moisture Sensor Mertani",
+        description: "Soil Moisture Sensor Mertani is an IoT-based soil sensor provided by Mertani to measure soil water content and moisture levels accurately in real time.",
+        popup: true,
+        uses: ["Precision irrigation scheduling & agriculture", "Peatland water management & fire mitigation"],
+      },
+      {
+        name: "Soil pH sensor",
+        popupTitle: "Soil pH Sensor Mertani",
+        description: "Soil pH Sensor Mertani is an IoT-based soil sensor provided by Mertani to measure soil acidity and alkalinity levels directly in the field in real time.",
+        popup: true,
+        uses: ["Soil fertility & nutrient management", "Precision fertilization & liming optimization"],
+      },
+      {
+        name: "UV sensor",
+        popupTitle: "UV Sensor Mertani",
+        description: "UV Sensor Mertani is an environmental radiation sensor integrated into Mertani’s monitoring systems to measure ultraviolet radiation intensity from sunlight in real time.",
+        popup: true,
+        uses: ["Microclimate & weather monitoring (AWS)", "Environmental radiation & outdoor safety assessment"],
+      },
+      {
+        name: "PAR sensor",
+        popupTitle: "PAR Sensor Mertani",
+        description: "PAR Sensor Mertani is a solar radiation sensor provided by Mertani to measure Photosynthetically Active Radiation (400–700 nm light spectrum) essential for plant growth.",
+        popup: true,
+        uses: ["Greenhouse & smart farming light optimization", "Agronomy research & crop yield estimation"],
+      },
+      {
+        name: "TTL / Modbus",
+        popupTitle: "TTL / Modbus",
+        description: "TTL / Modbus are standard serial communication interfaces and industrial protocols supported by Mertani data loggers (such as Malaka and Karimata) to transmit sensor data reliably.",
+        popup: true,
+        uses: ["Sensor-to-data logger integration", "Long-distance, noise-resistant industrial data transmission"],
+      },
+      {
+        name: "RealTerm / Modbus Poll",
+        popupTitle: "RealTerm / Modbus Poll",
+        description: "RealTerm / Modbus Poll are PC-based serial terminal and Modbus master simulator utilities used alongside Mertani hardware to test, debug, and read raw data registers directly from sensors.",
+        popup: true,
+        uses: ["Sensor calibration & configuration (baud rate / slave ID)", "Field troubleshooting & data verification before deployment"],
+      },
     ],
   },
   {
@@ -133,58 +244,22 @@ export function AboutSection() {
   return (
     <section id="about" className="py-20 px-6 bg-white">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="mb-12">
-          <div className="inline-block bg-black text-white px-4 py-2 border-[2px] border-black mb-4">
-            <h2 className="font-['JetBrains_Mono'] text-sm">
-              <span className="text-[#00FF00]">cat</span> ./about.txt
-            </h2>
-          </div>
-          <h3 className="text-4xl font-['Space_Grotesk'] font-bold mb-4">
-            About Me
-          </h3>
-          <p className="font-['JetBrains_Mono'] text-sm text-gray-600 max-w-3xl leading-relaxed">
-            Physics graduate (Electronics &amp; Instrumentation) targeting IoT Engineer and Data Engineer roles, connecting calibrated
-            sensor hardware to data pipelines and forecasting. Built an energy monitoring system that saved 14.7% energy in a 29-day
-            test and an automated pipeline processing 4.1M satellite records. Calibrated 60+ sensors and tested prototypes with 100%
-            serial transmission reliability.
-          </p>
-        </div>
-
-        {/* Highlights Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          {highlights.map((highlight, index) => (
-            <div
-              key={index}
-              className="bg-[#F0F0F0] border-[2px] border-black p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all"
-            >
-              <highlight.icon className="w-8 h-8 mb-3" />
-              <h4 className="font-['JetBrains_Mono'] font-bold mb-2">
-                {highlight.title}
-              </h4>
-              <p className="font-['JetBrains_Mono'] text-xs text-gray-600 leading-relaxed">
-                {highlight.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
         {/* Skills grouped by domain */}
         <div className="bg-black border-[3px] border-black p-8 shadow-[8px_8px_0_0_#FFD700] mb-12">
-          <h4 className="font-['JetBrains_Mono'] font-bold text-[#FFD700] mb-6">
+          <h4 className="font-mono font-bold text-[#FFD700] mb-6">
             // Skills by Domain
           </h4>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {skillGroups.map((group) => (
               <div key={group.title} className="border-[2px] border-[#333] bg-[#111] p-5">
-                <h5 className="mb-4 font-['JetBrains_Mono'] text-sm font-bold text-white">
+                <h5 className="mb-4 font-sans text-base font-bold text-white">
                   {group.title}
                 </h5>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="border border-[#555] bg-black px-2 py-1 font-['JetBrains_Mono'] text-xs text-gray-200"
+                      className="border border-[#555] bg-black px-2 py-1 font-sans text-sm text-gray-200"
                     >
                       {skill}
                     </span>
@@ -195,94 +270,63 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="mb-12">
-          <div className="mb-6 inline-block border-[2px] border-black bg-black px-4 py-2 text-white">
-            <h4 className="font-['JetBrains_Mono'] text-sm">
-              <span className="text-[#00FF00]">cat</span> ./certifications.txt
-            </h4>
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {certifications.map((certification) => (
-              <div
-                key={certification.title}
-                className="border-[2px] border-black bg-[#F0F0F0] p-5 shadow-[3px_3px_0_0_rgba(0,0,0,1)]"
-              >
-                <h5 className="font-['JetBrains_Mono'] text-sm font-bold">
-                  {certification.title}
-                </h5>
-                <p className="mt-2 font-['JetBrains_Mono'] text-xs leading-relaxed text-gray-600">
-                  {certification.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Experience Timeline */}
         <div className="mb-12">
           <div className="inline-block bg-black text-white px-4 py-2 border-[2px] border-black mb-6">
-            <h4 className="font-['JetBrains_Mono'] text-sm">
+            <h4 className="font-mono text-sm">
               <span className="text-[#00FF00]">git</span> log --experience
             </h4>
           </div>
           <div className="space-y-6">
             {experience.map((job, i) => (
-              <div
+              <SpotlightCard
                 key={i}
-                className="bg-[#F0F0F0] border-[2px] border-black p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)]"
+                delay={i * 0.045}
+                className="p-[2px] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-150 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               >
-                <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                  <div>
-                    <h5 className="font-['Space_Grotesk'] font-bold text-lg">
-                      {job.role}
-                    </h5>
-                    <p className="font-['JetBrains_Mono'] text-sm text-gray-600">
-                      {job.company} · {job.location}
-                    </p>
-                  </div>
-                  <span className="font-['JetBrains_Mono'] text-xs bg-black text-[#FFD700] px-3 py-1 border border-black whitespace-nowrap">
-                    {job.period}
-                  </span>
-                </div>
-                <ul className="space-y-1">
-                  {job.bullets.map((b, j) => (
-                    <li
-                      key={j}
-                      className="font-['JetBrains_Mono'] text-xs text-gray-700 leading-relaxed flex gap-2"
-                    >
-                      <span className="text-[#00FF00] shrink-0">→</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                {job.hardware && (
-                  <div className="mt-5 border-t border-gray-300 pt-4">
-                    <p className="mb-3 font-['JetBrains_Mono'] text-xs font-bold text-gray-700">
-                      Sensors, devices &amp; tools — select an item for details
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {job.hardware.map((item) => (
-                        <details key={item.name} className="group relative">
-                          <summary className="cursor-pointer list-none border-[1px] border-black bg-white px-3 py-2 font-['JetBrains_Mono'] text-xs font-bold hover:bg-[#FFD700] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black [&::-webkit-details-marker]:hidden">
-                            {item.name}
-                          </summary>
-                          <p className="mt-2 max-w-md border-[1px] border-black bg-white p-3 font-['JetBrains_Mono'] text-xs leading-relaxed text-gray-700 shadow-[3px_3px_0_0_rgba(0,0,0,1)]">
-                            {item.description}
-                          </p>
-                        </details>
-                      ))}
+                <div className="bg-[#F0F0F0] p-6">
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h5 className="font-mono text-base font-bold">
+                        {job.role}
+                      </h5>
+                      <p className="font-sans text-[15px] leading-relaxed text-zinc-800">
+                        {job.company} · {job.location}
+                      </p>
                     </div>
+                    <span className="font-mono text-xs bg-black text-[#FFD700] px-3 py-1 border border-black whitespace-nowrap">
+                      {job.period}
+                    </span>
                   </div>
-                )}
-              </div>
+                  <ul className="space-y-1">
+                    {job.bullets.map((b, j) => (
+                      <li
+                        key={j}
+                        className="flex gap-2 font-sans text-base leading-relaxed text-zinc-800"
+                      >
+                        <span className="text-[#00FF00] shrink-0">→</span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                  {job.hardware && (
+                    <div className="mt-5 border-t border-gray-300 pt-4">
+                      <p className="mb-3 font-sans text-[15px] font-semibold leading-relaxed text-zinc-800">
+                        Sensors, devices &amp; tools — select an item for details
+                      </p>
+                      <HardwareTags items={job.hardware} idPrefix={`experience-${i}`} />
+                    </div>
+                  )}
+                </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
 
         {/* Terminal-style philosophy */}
         <div className="bg-[#0a0a0a] border-[2px] border-black p-6 shadow-[6px_6px_0_0_rgba(0,0,0,1)]">
-          <div className="font-['JetBrains_Mono'] text-sm space-y-2">
-            <div className="text-gray-600">// Seeking roles in</div>
+          <div className="font-mono text-sm space-y-2">
+            <div className="text-gray-400">// Seeking roles in</div>
             <div className="text-[#00FF00]">
               const <span className="text-[#FFD700]">target</span> = {"{"}
             </div>

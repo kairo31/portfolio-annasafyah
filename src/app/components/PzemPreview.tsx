@@ -52,7 +52,7 @@ function Ring({ value, size = 64 }: { value: number; size?: number }) {
 export function PzemPreview({ variant }: { variant: "desktop" | "mobile" }) {
   if (variant === "mobile")
     return (
-      <div className="flex h-full flex-col gap-2 bg-[#0a0f1a] px-3 pb-3 pt-9 text-slate-100 [font-family:'Space_Grotesk']">
+      <div className="flex h-full flex-col gap-2 bg-[#0a0f1a] px-3 pb-3 pt-9 text-slate-100 font-sans">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold">
             <Zap className="size-3.5 text-sky-400" />Hemat Daya
@@ -90,7 +90,7 @@ export function PzemPreview({ variant }: { variant: "desktop" | "mobile" }) {
     );
 
   return (
-    <div className="flex h-full bg-[#0a0f1a] text-slate-100 [font-family:'Space_Grotesk']">
+    <div className="flex h-full bg-[#0a0f1a] text-slate-100 font-sans">
       <aside className="flex w-11 flex-col items-center gap-3 border-r border-white/5 py-3">
         <div className="grid size-6 place-items-center rounded-md bg-gradient-to-br from-sky-500 to-blue-600">
           <Zap className="size-3.5" />

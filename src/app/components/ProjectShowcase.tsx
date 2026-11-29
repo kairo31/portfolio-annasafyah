@@ -15,6 +15,7 @@ const projects = {
     link: "https://karhutla.annasafyah.dev/",
     tags: ["Automated ETL Pipeline", "Python", "JavaScript", "GitHub Actions", "NASA FIRMS / CHIRPS / NOAA data", "Machine Learning", "Forecasting"],
     glow: "rgba(14,165,233,.25)",
+    status: undefined,
   },
   pzem: {
     tag: "Hemat Daya",
@@ -24,6 +25,7 @@ const projects = {
     link: "https://test-reading-the-pzem.firebaseapp.com/monitoring.html",
     tags: ["ESP32", "Firebase", "Python", "GitHub Actions", "AIoT", "Forecasting", "Machine Learning"],
     glow: "rgba(16,185,129,.2)",
+    status: undefined,
   },
   purifier: {
     tag: "Purifier HEPA Adaptif",
@@ -33,7 +35,7 @@ const projects = {
     link: "https://github.com/kairo31/Adaptive-HEPA-Air-Purifier-for-Wildfire-Smoke-Mitigation--Digital-Twin-Simulation---ESP32-S3-Firmwar",
     tags: ["Digital Twin", "Python", "NumPy", "Matplotlib", "Monte Carlo Simulation", "C++", "ESP32-S3", "PlatformIO", "pytest", "GitHub Actions"],
     glow: "rgba(14,165,233,.18)",
-    status: "On Going",
+    status: "Simulator",
   },
 } as const;
 
@@ -46,8 +48,10 @@ export function ProjectShowcase() {
   return (
     <div className="relative overflow-hidden rounded-none bg-[#060a12] border-[2px] border-black md:col-span-2 shadow-[4px_4px_0_0_rgba(0,0,0,1)]">
       {/* Background glow */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-all duration-700"
+      <motion.div
+        animate={{ opacity: [0.82, 1, 0.82] }}
+        transition={{ type: "spring", stiffness: 45, damping: 12, repeat: Infinity }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
         style={{ background: `radial-gradient(ellipse, ${p.glow}, transparent 70%)` }}
       />
       <div className="pointer-events-none absolute inset-0 opacity-[.04] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]" />
@@ -57,18 +61,31 @@ export function ProjectShowcase() {
         <div className="mb-8 flex justify-center">
           <div className="flex max-w-full gap-2 overflow-x-auto border-[2px] border-black bg-black p-1 shadow-[4px_4px_0_0_#FFD700]">
             {(Object.keys(projects) as Key[]).map((k) => (
-              <button
+              <motion.button
                 key={k}
+                type="button"
+                layout
+                aria-pressed={key === k}
                 onClick={() => setKey(k)}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96, y: 1 }}
+                transition={{ type: "spring", stiffness: 440, damping: 28 }}
                 className={[
-                  "shrink-0 px-4 py-1.5 text-sm font-['Space_Grotesk'] font-semibold transition-all duration-200 border-[2px]",
+                  "relative shrink-0 border-[2px] px-4 py-1.5 text-sm font-sans font-semibold",
                   key === k
-                    ? "bg-[#FFD700] text-black border-[#FFD700] shadow-none"
-                    : "bg-transparent text-slate-400 border-transparent hover:text-white",
+                    ? "border-[#FFD700] text-black shadow-none"
+                    : "border-transparent bg-transparent text-slate-400 hover:text-white",
                 ].join(" ")}
               >
-                {projects[k].tag}
-              </button>
+                {key === k && (
+                  <motion.span
+                    layoutId="showcase-active-project"
+                    className="absolute inset-0 bg-[#FFD700]"
+                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{projects[k].tag}</span>
+              </motion.button>
             ))}
           </div>
         </div>
@@ -82,16 +99,16 @@ export function ProjectShowcase() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.4 }}
+              transition={{ type: "spring", stiffness: 260, damping: 28 }}
               className="text-slate-100"
             >
-              <h3 className="text-3xl font-bold leading-tight tracking-tight font-['Space_Grotesk'] lg:text-4xl">
+              <h3 className="text-3xl font-bold leading-tight tracking-tight font-sans lg:text-4xl">
                 {p.l1}<br />
                 <span className="bg-gradient-to-r from-yellow-300 via-[#FFD700] to-yellow-500 bg-clip-text text-transparent">
                   {p.l2}
                 </span>
               </h3>
-              <p className="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
+              <p className="mt-4 max-w-sm font-sans text-base leading-relaxed text-slate-200">
                 {p.desc}
               </p>
 
@@ -100,7 +117,7 @@ export function ProjectShowcase() {
                 {p.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 bg-white border-[2px] border-white text-black text-xs font-['JetBrains_Mono'] font-bold shadow-[3px_3px_0_0_#FFD700]"
+                    className="border-[2px] border-white bg-white px-3 py-1.5 font-sans text-sm font-bold text-black shadow-[3px_3px_0_0_#FFD700]"
                   >
                     {tag}
                   </span>
@@ -108,28 +125,27 @@ export function ProjectShowcase() {
               </div>
 
               {/* Link */}
-              {(p.link || p.status) && (
-                <div className="mt-5 flex flex-wrap items-center gap-4">
-                  {p.link && (
-                    <a
-                      href={p.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 text-xs font-['JetBrains_Mono'] text-[#FFD700] hover:text-yellow-300 transition-colors"
-                    >
-                      <ExternalLink className="size-3.5" />
-                      {key === "purifier" ? "Lihat repo GitHub" : "Lihat live demo"}
-                    </a>
-                  )}
-                  {p.status && (
-                    <span className="inline-flex items-center gap-2 border border-yellow-400/60 bg-yellow-400/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-yellow-400">
-                      <span className="size-2 animate-pulse rounded-full bg-yellow-400" />
-                      {p.status}
-                    </span>
-                  )}
-                </div>
-              )}
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <motion.a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  whileHover={{ x: 3, color: "#fde047" }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 440, damping: 28 }}
+                  className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#FFD700]"
+                >
+                  <ExternalLink className="size-3.5" />
+                  {key === "purifier" ? "Lihat repo GitHub" : "Lihat live demo"}
+                </motion.a>
+                {p.status && (
+                  <span className="inline-flex items-center gap-2 border border-yellow-400/60 bg-yellow-400/10 px-3 py-1 font-sans text-sm font-bold uppercase tracking-wider text-yellow-400">
+                    <span className="size-2 animate-pulse rounded-full bg-yellow-400" />
+                    {p.status}
+                  </span>
+                )}
+              </div>
             </motion.div>
           </AnimatePresence>
 
@@ -140,7 +156,7 @@ export function ProjectShowcase() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              transition={{ type: "spring", stiffness: 240, damping: 26, delay: 0.04 }}
               className="relative pb-10 pr-10"
             >
               <DeviceMockup type="laptop">
