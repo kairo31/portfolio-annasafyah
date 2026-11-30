@@ -72,7 +72,7 @@ const projects: Project[] = [
       "Python digital twin for evaluating PM2.5 control strategies, paired with an ESP32-S3 firmware controller.",
     detail:
       "The simulator compares air-quality control strategies and optional biometric inputs. The C++ control logic is tested against the Python simulator, with Monte Carlo scenarios and automated tests.",
-    image: "/hepa-purifier-concept.png",
+    image: "/hepa-purifier-exploded.png",
     imageAlt: "Concept diagram of an adaptive air purifier responding to wildfire smoke",
     metric: "Simulator",
     categories: ["IoT & Hardware", "Data & ML"],
