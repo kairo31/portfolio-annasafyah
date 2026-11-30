@@ -245,7 +245,7 @@ const experience = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 px-6 bg-white">
+    <section id="about" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Skills grouped by domain */}
         <div className="bg-black border-[3px] border-black p-8 shadow-[8px_8px_0_0_#FFD700] mb-12">

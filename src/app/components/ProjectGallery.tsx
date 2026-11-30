@@ -12,7 +12,7 @@ interface Project {
   detail: string;
   image?: string;
   imageAlt: string;
-  imageFit?: "cover" | "contain";
+  imageFit?: "cover" | "contain" | "cover-square";
   metric: string;
   period?: string;
   categories: ProjectCategory[];
@@ -38,29 +38,29 @@ const projects: Project[] = [
     categories: ["IoT & Hardware", "Data & ML"],
     tags: ["Python", "MQTT", "TimescaleDB", "SAC", "PPO", "MILP", "React", "Three.js"],
     components: [
-      "PLTS (panel surya)",
-      "Inverter PLTS",
-      "Turbin PLTMH",
-      "Generator PLTMH",
-      "Transformator step-up PLTMH",
-      "Relay proteksi PLTMH",
-      "Mesin diesel",
-      "Generator diesel",
-      "ATS (saklar transfer otomatis)",
-      "Busbar utama",
-      "Konverter dua arah BESS",
-      "Bank baterai (BESS)",
-      "BMS (pemantau baterai)",
-      "Batas gardu",
-      "SCADA, setara dengan pengendali dispatch di repositori (MILP, aturan sederhana, atau agen SAC/PPO)",
-      "Transformator gardu",
-      "Busbar tegangan rendah",
-      "Sekring dan meteran",
-      "Beban tetap (rumah)",
-      "Jalur komunikasi dan telemetri",
-      "Pentanahan",
-      "Garis ukur jarak antar rumah",
-      "Beban fleksibel, lengkap dengan kontaktor dan jalur kontrolnya",
+      "Solar PV panels",
+      "Solar PV inverter",
+      "Micro-hydro turbine",
+      "Micro-hydro generator",
+      "Micro-hydro step-up transformer",
+      "Micro-hydro protection relay",
+      "Diesel engine",
+      "Diesel generator",
+      "Automatic transfer switch (ATS)",
+      "Main busbar",
+      "Bidirectional BESS converter",
+      "Battery energy storage system (BESS) bank",
+      "Battery management system (BMS)",
+      "Substation boundary",
+      "SCADA (represented in this repository by the dispatch controller: MILP, a simple rule-based controller, or SAC/PPO agent)",
+      "Substation transformer",
+      "Low-voltage busbar",
+      "Fuses and meters",
+      "Fixed loads (homes)",
+      "Communication and telemetry lines",
+      "Grounding",
+      "Inter-house distance measurement line",
+      "Flexible loads, including contactors and control lines",
     ],
     demo: "https://mikrogrid.annasafyah.dev/",
     source: "https://github.com/kairo31/microgrid",
@@ -73,7 +73,8 @@ const projects: Project[] = [
     detail:
       "The simulator compares air-quality control strategies and optional biometric inputs. The C++ control logic is tested against the Python simulator, with Monte Carlo scenarios and automated tests.",
     image: "/hepa-purifier-exploded.png",
-    imageAlt: "Concept diagram of an adaptive air purifier responding to wildfire smoke",
+    imageAlt: "Exploded technical illustration of an adaptive air purifier assembly with a portable sensor",
+    imageFit: "cover-square",
     metric: "Simulator",
     categories: ["IoT & Hardware", "Data & ML"],
     tags: ["Digital Twin", "Python", "PM2.5", "Monte Carlo", "C++", "ESP32-S3", "PlatformIO", "pytest"],
@@ -190,7 +191,7 @@ export function ProjectGallery() {
       : projects.filter((project) => project.categories.includes(category));
 
   return (
-    <section id="projects" className="py-20 px-6 bg-[#F0F0F0]">
+    <section id="projects" className="py-20 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-12">
@@ -245,19 +246,28 @@ export function ProjectGallery() {
               className="flex flex-col p-[2px] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-150 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             >
               {project.image ? (
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  className={[
-                    project.imageFit === "contain"
-                      ? "aspect-square w-full"
-                      : "aspect-video w-full",
-                    project.imageFit === "contain"
-                      ? "border-[2px] border-black bg-[#0B2835] object-contain"
-                      : "border-b-[2px] border-black object-cover",
-                  ].join(" ")}
-                  loading="lazy"
-                />
+                project.imageFit === "cover-square" ? (
+                  <div className="aspect-square w-full overflow-hidden border-[2px] border-black bg-white">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    className={[
+                      project.imageFit === "contain" ? "aspect-square w-full" : "aspect-video w-full",
+                      project.imageFit === "contain"
+                        ? "border-[2px] border-black bg-[#0B2835] object-contain"
+                        : "border-b-[2px] border-black object-cover",
+                    ].join(" ")}
+                    loading="lazy"
+                  />
+                )
               ) : null}
               <div className="flex flex-1 flex-col bg-white p-6">
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
@@ -322,7 +332,7 @@ export function ProjectGallery() {
                     {project.components && (
                       <div className="mt-4">
                         <h5 className="mb-2 font-sans text-sm font-bold text-zinc-900">
-                          Keterangan komponen pada diagram
+                          Diagram Component Legend
                         </h5>
                         <ol className="grid list-decimal grid-cols-1 gap-x-6 gap-y-1 pl-5 font-sans text-sm leading-relaxed text-zinc-800 sm:grid-cols-2">
                           {project.components.map((component) => (

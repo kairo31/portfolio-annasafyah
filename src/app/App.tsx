@@ -9,7 +9,7 @@ import { Footer } from "./components/Footer";
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen">
         <Navigation />
         <Hero />
         <AboutSection />
