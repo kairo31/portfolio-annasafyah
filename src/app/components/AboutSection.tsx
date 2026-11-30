@@ -207,7 +207,10 @@ const experience = [
     period: "Jan 2025 – Jun 2025",
     bullets: [
       "Diagnosed root causes of PZEM-004T measurement errors (code and wiring faults), applied fixes and re-tested; insulated high-voltage connections for safe operation.",
+      "Developed, assembled, tested, and troubleshot electronic and IoT systems using ESP32, ESP8266, Mappi32, and ESP32-S3.",
       "Built 5 smart-automation prototypes (ESP32-CAM security demo with Telegram, GPS, ultrasonic and RGB sensor devices), from soldering to Mappi32 firmware deployment; all reached 100% data-transmission reliability in pre-deployment RealTerm tests.",
+      "Supported Mappi32 microcontroller production through assembly, testing, and quality checks.",
+      "Tested LoRa communication over distances of 13–15 km.",
       "Prepared and presented monthly reports.",
     ],
     hardware: [
@@ -287,10 +290,10 @@ export function AboutSection() {
                 <div className="bg-[#F0F0F0] p-6">
                   <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h5 className="font-mono text-base font-bold">
+                      <h5 className="font-mono text-lg font-bold">
                         {job.role}
                       </h5>
-                      <p className="font-sans text-[15px] leading-relaxed text-zinc-800">
+                      <p className="font-sans text-sm leading-relaxed text-zinc-600">
                         {job.company} · {job.location}
                       </p>
                     </div>
@@ -298,7 +301,7 @@ export function AboutSection() {
                       {job.period}
                     </span>
                   </div>
-                  <ul className="space-y-1">
+                  <ul className="max-w-3xl space-y-3">
                     {job.bullets.map((b, j) => (
                       <li
                         key={j}

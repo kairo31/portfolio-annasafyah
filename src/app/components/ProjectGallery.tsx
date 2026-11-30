@@ -12,10 +12,13 @@ interface Project {
   detail: string;
   image?: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   metric: string;
   period?: string;
   categories: ProjectCategory[];
   tags: string[];
+  components?: string[];
+  videos?: Array<{ title: string; url: string }>;
   demo?: string;
   source?: string;
 }
@@ -28,11 +31,37 @@ const projects: Project[] = [
       "Rural microgrid simulation combining an MQTT telemetry pipeline, dispatch optimization, and an interactive 3D digital twin.",
     detail:
       "Models solar PV, micro-hydro, battery storage, diesel generation, and flexible community loads. Compares SAC and PPO with MILP and rule-based controllers across normal, heavy-rain, drought, load-shift, and hydro-outage scenarios. The dispatch model uses synthetic data and illustrative assumptions, not field-validated measurements.",
-    image: "/microgrid-digital-twin.svg",
-    imageAlt: "Illustration of the Microgrid Desa-01 3D digital twin and energy system",
+    image: "/microgrid-system.png",
+    imageAlt: "Numbered hybrid microgrid diagram showing generation, storage, dispatch, and community loads",
+    imageFit: "contain",
     metric: "3D Digital Twin",
     categories: ["IoT & Hardware", "Data & ML"],
     tags: ["Python", "MQTT", "TimescaleDB", "SAC", "PPO", "MILP", "React", "Three.js"],
+    components: [
+      "PLTS (panel surya)",
+      "Inverter PLTS",
+      "Turbin PLTMH",
+      "Generator PLTMH",
+      "Transformator step-up PLTMH",
+      "Relay proteksi PLTMH",
+      "Mesin diesel",
+      "Generator diesel",
+      "ATS (saklar transfer otomatis)",
+      "Busbar utama",
+      "Konverter dua arah BESS",
+      "Bank baterai (BESS)",
+      "BMS (pemantau baterai)",
+      "Batas gardu",
+      "SCADA, setara dengan pengendali dispatch di repositori (MILP, aturan sederhana, atau agen SAC/PPO)",
+      "Transformator gardu",
+      "Busbar tegangan rendah",
+      "Sekring dan meteran",
+      "Beban tetap (rumah)",
+      "Jalur komunikasi dan telemetri",
+      "Pentanahan",
+      "Garis ukur jarak antar rumah",
+      "Beban fleksibel, lengkap dengan kontaktor dan jalur kontrolnya",
+    ],
     demo: "https://mikrogrid.annasafyah.dev/",
     source: "https://github.com/kairo31/microgrid",
   },
@@ -53,18 +82,54 @@ const projects: Project[] = [
   },
   {
     id: "aiot-energy",
-    name: "AIoT Energy Management",
+    name: "Sistem Monitoring & Prediksi Energi — IoT + ML",
     description:
-      "End-to-end energy monitoring and forecasting with ESP32, PZEM-004T, Firebase, SARIMAX, and a PPO optimization agent.",
+      "ESP32 and PZEM-004T energy monitoring with 24-hour SARIMAX forecasts and reinforcement-learning optimization recommendations.",
     detail:
-      "Calibrated sensor nodes (R² > 0.98), collected about 60,000 validated records, achieved 3.34% next-day forecast MAPE, and saved 14.7% energy in a 29-day forecast-driven test. Presented at ICMA-SURE 2026.",
+      "ESP32 sends PZEM-004T readings to Firebase for energy monitoring. Python processes about 60,000 validated records, produces 24-hour SARIMAX forecasts (3.34% MAPE), and runs PPO-based energy-saving recommendations. A 29-day test recorded 14.7% energy savings. GitHub Actions automates the workflow. Presented at ICMA-SURE 2026.",
     image: "/aiot-energy-optimizer.webp",
     imageAlt: "Energy monitoring system dashboard shown on laptop and mobile",
     metric: "14.7% energy saved",
     period: "Jan – Apr 2026",
     categories: ["IoT & Hardware", "Data & ML"],
-    tags: ["ESP32", "PZEM-004T", "SARIMAX", "PPO", "Firebase"],
+    tags: ["ESP32", "PZEM-004T", "SARIMAX", "PPO", "Firebase", "Python", "GitHub Actions"],
     demo: "https://test-reading-the-pzem.firebaseapp.com/monitoring.html",
+  },
+  {
+    id: "iot-prototypes",
+    name: "IoT Prototypes — KMTek Engineering Internship",
+    description:
+      "IoT prototypes built from assembly and firmware through testing: Smart Power Tracker, Smart Stick, Fruit Ripeness Detector, and DIY Spy Camera.",
+    detail:
+      "Developed five smart-automation prototypes using Mappi32 and ESP32-CAM. Work included assembly, soldering, firmware deployment, and troubleshooting. All prototypes achieved 100% data-transmission reliability in pre-deployment serial tests. The projects were also featured in educational videos.",
+    image: "/iot-prototypes.png",
+    imageAlt: "IoT prototype project featuring embedded devices and microcontrollers",
+    metric: "100% transmission reliability",
+    period: "KMTek internship · 2025",
+    categories: ["IoT & Hardware"],
+    tags: ["Mappi32", "ESP32-CAM", "Embedded C++", "Soldering", "RealTerm"],
+    videos: [
+      {
+        title: "Track Your Power Usage Know Which Appliance uses the Most!",
+        url: "https://youtu.be/OyxOsQXMlag",
+      },
+      {
+        title: "Crafting Smart Stick using Mappi32",
+        url: "https://youtu.be/IH9sUp3MN5U",
+      },
+      {
+        title: "Smart Fruit Ripeness Detector: Know When It's Ready to Eat!",
+        url: "https://youtu.be/V8ZWkqjqSUA",
+      },
+      {
+        title: "DIY Spy Camera Using ESP32-CAM",
+        url: "https://youtu.be/WtjnN6776TE",
+      },
+      {
+        title: "After Movie Webinar: Smart Security using Face Recognition",
+        url: "https://youtu.be/XJOMwg7kAJU",
+      },
+    ],
   },
   {
     id: "pantau-karhutla",
@@ -172,7 +237,7 @@ export function ProjectGallery() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
           {filteredProjects.map((project, index) => (
             <SpotlightCard
               key={project.id}
@@ -183,7 +248,14 @@ export function ProjectGallery() {
                 <img
                   src={project.image}
                   alt={project.imageAlt}
-                  className="aspect-video w-full border-b-[2px] border-black object-cover"
+                  className={[
+                    project.imageFit === "contain"
+                      ? "aspect-square w-full"
+                      : "aspect-video w-full",
+                    project.imageFit === "contain"
+                      ? "border-[2px] border-black bg-[#0B2835] object-contain"
+                      : "border-b-[2px] border-black object-cover",
+                  ].join(" ")}
                   loading="lazy"
                 />
               ) : null}
@@ -247,6 +319,35 @@ export function ProjectGallery() {
                     <p className="mt-3 border-l-2 border-[#FFD700] pl-3 font-sans text-[15px] font-normal leading-relaxed text-zinc-800">
                       {project.detail}
                     </p>
+                    {project.components && (
+                      <div className="mt-4">
+                        <h5 className="mb-2 font-sans text-sm font-bold text-zinc-900">
+                          Keterangan komponen pada diagram
+                        </h5>
+                        <ol className="grid list-decimal grid-cols-1 gap-x-6 gap-y-1 pl-5 font-sans text-sm leading-relaxed text-zinc-800 sm:grid-cols-2">
+                          {project.components.map((component) => (
+                            <li key={component}>{component}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                    {project.videos && (
+                      <ul className="mt-3 space-y-2 font-sans text-sm font-normal">
+                        {project.videos.map((video) => (
+                          <li key={video.url}>
+                            <a
+                              href={video.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-start gap-1 text-blue-800 hover:underline"
+                            >
+                              <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                              {video.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </details>
                 </div>
               </div>
